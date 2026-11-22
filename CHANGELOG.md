@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Re-checked every fact and source URL against the ISA pages (2026-11-22). The footer used to say "checked 2026-10-24" even after the fee update; it now reads the date from `data.js` (`PROCEDURES.checked`), and a test keeps data.js, README and the footer in sync
+- Accessibility: the date fields under each plan and the after-graduation select now have accessible names (screen readers announced them as unlabeled); language buttons expose `aria-pressed`
 
 ## 0.2.2 — 2026-11-20
 - Fees: renewal and change-of-status items now show the fees in force since 2026-10-01 (counter and online), the old-fee rule for applications received by 30 Sep 2026, and the new online payment method; each links the ISA fee revision page

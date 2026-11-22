@@ -1,5 +1,5 @@
 // Procedure data. Every fact comes from the official 出入国在留管理庁 (ISA) pages in `src`.
-// Last checked: 2026-11-15. Not legal advice.
+// Last checked: 2026-11-22 (PROCEDURES.checked below; shown in the page footer). Not legal advice.
 // Fields: id, name, summary, notes[], docs[] (ja/zh/en), src[], optional:
 //   opensMonthsBefore (renewal window), dueDays + dueFrom (deadline N days after a user date), scenario.
 var ISA = "https://www.moj.go.jp/isa/";
@@ -154,5 +154,6 @@ var PROCEDURES = [
     src: [ISA + "immigration/procedures/minashisainyukoku_00001.html", ISA + "immigration/faq/kanri_qa.html"]
   }
 ];
+PROCEDURES.checked = "2026-11-22"; // date every fact and source URL was last re-checked
 if (typeof window !== "undefined") window.PROCEDURES = PROCEDURES;
 if (typeof module !== "undefined") module.exports = PROCEDURES;

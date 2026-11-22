@@ -1,21 +1,21 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>在留手続きナビ Lite</title><link rel="stylesheet" href="style.css"></head><body>
-<header><b data-i="title"></b><nav id="lang"><button data-l="ja">日本語</button><button data-l="zh">中文</button><button data-l="en">EN</button></nav></header>
+<header><b data-i="title"></b><nav id="lang" aria-label="Language"><button data-l="ja">日本語</button><button data-l="zh">中文</button><button data-l="en">EN</button></nav></header>
 <main>
 <h1 data-i="h1"></h1><p class="lead" data-i="lead"></p>
 <div class="card"><label for="exp" data-i="exp"></label><input type="date" id="exp"></div>
 <div class="card" id="plans">
  <div class="sec" data-i="plans"></div>
  <label class="opt"><input type="checkbox" data-sc="grad"> <span data-i="grad"></span></label>
- <div class="sub" data-for="grad"><span data-i="gradd"></span> <input type="date" data-d="grad">
-  <select id="plan"><option value="job" data-i="pjob"></option><option value="hunt" data-i="phunt"></option><option value="home" data-i="phome"></option></select></div>
+ <div class="sub" data-for="grad"><span id="l-gradd" data-i="gradd"></span> <input type="date" data-d="grad" aria-labelledby="l-gradd">
+  <select id="plan" data-a="after"><option value="job" data-i="pjob"></option><option value="hunt" data-i="phunt"></option><option value="home" data-i="phome"></option></select></div>
  <label class="opt"><input type="checkbox" data-sc="job"> <span data-i="job"></span></label>
- <div class="sub" data-for="job"><span data-i="quit"></span> <input type="date" data-d="quit"></div>
+ <div class="sub" data-for="job"><span id="l-quit" data-i="quit"></span> <input type="date" data-d="quit" aria-labelledby="l-quit"></div>
  <label class="opt"><input type="checkbox" data-sc="move"> <span data-i="move"></span></label>
- <div class="sub" data-for="move"><span data-i="moved"></span> <input type="date" data-d="move"></div>
+ <div class="sub" data-for="move"><span id="l-moved" data-i="moved"></span> <input type="date" data-d="move" aria-labelledby="l-moved"></div>
  <label class="opt"><input type="checkbox" data-sc="trip"> <span data-i="trip"></span></label>
- <div class="sub" data-for="trip"><span data-i="out"></span> <input type="date" data-d="out"> <span data-i="back"></span> <input type="date" data-d="back"></div>
+ <div class="sub" data-for="trip"><span id="l-out" data-i="out"></span> <input type="date" data-d="out" aria-labelledby="l-out"> <span id="l-back" data-i="back"></span> <input type="date" data-d="back" aria-labelledby="l-back"></div>
 </div>
 <div id="out"></div>
 <button class="btn" id="ics" data-i="ics"></button> <button class="btn ghost" id="print" data-i="print"></button>

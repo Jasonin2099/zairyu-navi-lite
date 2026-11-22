@@ -40,4 +40,4 @@ This is **not legal advice**. Requirements depend on your situation and may chan
 本ツールは法的助言ではありません。必ず公式情報・地方出入国在留管理官署でご確認ください。
 本工具不构成法律建议，请务必以官方信息为准。
 
-Content last checked: 2026-10-24. License: MIT.
+Content last checked: 2026-11-22. License: MIT.

@@ -23,3 +23,30 @@ test("every fee amount cites the 2026-10-01 fee revision page", () => {
     if (/円|日元|¥/.test(text)) assert.ok(p.src.some((u) => u.endsWith("/01_00644.html")), p.id + " mentions a fee without the fee source");
   });
 });
+const fs = require("node:fs"), path = require("node:path");
+const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+test("one 'last checked' date: data.js, README and the page footer agree", () => {
+  assert.match(P.checked, /^\d{4}-\d{2}-\d{2}$/);
+  assert.match(read("data.js"), new RegExp("// Last checked: " + P.checked));
+  assert.match(read("README.md"), new RegExp("Content last checked: " + P.checked));
+  // the footer text takes the date from data.js instead of hard-coding it
+  const app = read("app.js");
+  assert.strictEqual((app.match(/disc:"[^"]*\{d\}"/g) || []).length, 3);
+  assert.doesNotMatch(app, /\d{4}-\d{2}-\d{2}/);
+});
+test("every form control in index.html has an accessible name", () => {
+  const html = read("index.html"), app = read("app.js");
+  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  const forIds = new Set([...html.matchAll(/<label[^>]*\bfor="([^"]+)"/g)].map((m) => m[1]));
+  const controls = [...html.matchAll(/<(input|select)\b[^>]*>/g)].map((m) => ({ tag: m[0], at: m.index }));
+  assert.ok(controls.length >= 7);
+  controls.forEach(({ tag, at }) => {
+    const id = (tag.match(/\bid="([^"]+)"/) || [])[1];
+    const by = (tag.match(/aria-labelledby="([^"]+)"/) || [])[1];
+    const a = (tag.match(/data-a="([^"]+)"/) || [])[1];
+    const open = html.lastIndexOf("<label", at), close = html.lastIndexOf("</label>", at);
+    const wrapped = open > close;
+    const ok = (id && forIds.has(id)) || (by && ids.has(by)) || wrapped || (a && (app.match(new RegExp("[,{]" + a + ':"[^"]+"', "g")) || []).length === 3);
+    assert.ok(ok, "no accessible name: " + tag);
+  });
+});
