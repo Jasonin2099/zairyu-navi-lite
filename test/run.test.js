@@ -50,3 +50,22 @@ test("every form control in index.html has an accessible name", () => {
     assert.ok(ok, "no accessible name: " + tag);
   });
 });
+test("ics lines are folded at 75 octets (RFC 5545 3.1) without splitting characters", () => {
+  const unfold = (s) => s.replace(/\r\n /g, "");
+  const items = P.map((p) => ({ id: p.id, date: new Date("2027-01-31"), title: "申請開始: " + p.name.ja + " / " + p.name.en, url: p.src[0] }));
+  const out = ics.build(items, "20261026T000000Z");
+  out.split("\r\n").forEach((l) => assert.ok(Buffer.byteLength(l) <= 75, l));
+  assert.ok(!out.includes("\uFFFD"));
+  assert.ok(/\r\n /.test(out), "long lines were folded");
+  const flat = unfold(out);
+  items.forEach((it) => { assert.ok(flat.includes("SUMMARY:" + it.title.replace(/[\\;,]/g, (c) => "\\" + c) + "\r\n")); assert.ok(flat.includes("DESCRIPTION:" + it.url + "\r\n")); });
+  assert.strictEqual(ics.fold("a".repeat(75)), "a".repeat(75));
+  assert.strictEqual(ics.fold("a".repeat(76)), "a".repeat(75) + "\r\n a");
+  assert.strictEqual(ics.fold("あ".repeat(26)), "あ".repeat(25) + "\r\n あ");
+});
+test("app.js only touches localStorage inside try (blocked storage must not stop the page)", () => {
+  const app = read("app.js");
+  const hits = [...app.matchAll(/localStorage\./g)];
+  assert.ok(hits.length >= 2);
+  hits.forEach((m) => { const line = app.slice(app.lastIndexOf("\n", m.index) + 1, m.index); assert.match(line, /try\{[^}]*$/, "unguarded localStorage at " + m.index); });
+});

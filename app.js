@@ -4,10 +4,15 @@
     zh:{title:"在留手续导航 Lite",h1:"在留手续时间线",lead:"输入在留期限和接下来的安排，自动整理截止日、所需材料和官方页面。",exp:"在留期限（卡上的到期日）",plans:"接下来的安排（可选）",grad:"将要毕业",gradd:"毕业日",pjob:"就职",phunt:"继续求职",phome:"回国",job:"将要换工作",quit:"合同结束日",move:"将要搬家",moved:"搬家日",trip:"临时出境",out:"出境日",back:"预计回来",from:"可申请日",until:"截止",left:"还剩{n}天",over:"已过期",late:"预计回来的日期超过了有效期。",docs:"主要材料",src:"官方页面",need:"请先输入在留期限。",ics:"添加到日历（.ics）",print:"打印",disc:"本工具基于出入国在留管理厅的公开信息，仅供参考，不构成法律建议。请务必以官方页面或外国人在留综合咨询中心（0570-013904）为准。确认日 {d}",after:"毕业后的安排",priv:"输入内容仅保存在本设备（localStorage），不会上传。"},
     en:{title:"Residence Procedures Navi Lite",h1:"Your procedure timeline",lead:"Enter your card expiry and plans to see deadlines, documents and the official pages.",exp:"Period of stay ends on",plans:"Upcoming plans (optional)",grad:"Graduating",gradd:"Graduation date",pjob:"Employment",phunt:"Keep job hunting",phome:"Go home",job:"Changing jobs",quit:"Contract end date",move:"Moving",moved:"Moving date",trip:"Leaving Japan temporarily",out:"Departure",back:"Planned return",from:"Apply from",until:"Due",left:"{n} days left",over:"Overdue",late:"Your planned return is after the limit.",docs:"Main documents",src:"Official page",need:"Enter your period-of-stay end date.",ics:"Add to calendar (.ics)",print:"Print",disc:"A guide based on public information from the Immigration Services Agency, not legal advice. Always check the official pages or the Immigration Information Center (0570-013904). Checked {d}",after:"Plan after graduation",priv:"Your entries stay on this device (localStorage) and are never sent."}
   };
-  var K="zl-state",S=JSON.parse(localStorage.getItem(K)||"{}");S.sc=S.sc||{};S.d=S.d||{};S.ck=S.ck||{};
+  // localStorage can throw (site data blocked, some private modes) or hold broken JSON; the page must still work,
+  // it just won't remember anything then.
+  var K="zl-state",S={};
+  try{S=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){S={}}
+  if(typeof S!=="object"||Array.isArray(S))S={};
+  ["sc","d","ck"].forEach(function(k){if(!S[k]||typeof S[k]!=="object")S[k]={}});
   var L=S.lang||(navigator.language||"ja").slice(0,2);if(!T[L])L="ja";
   var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
-  function save(){S.lang=L;localStorage.setItem(K,JSON.stringify(S))}
+  function save(){S.lang=L;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   var Z=ZLdates,fmt=Z.fmt,D=Z.parse;
   // Compute {from,due} for a procedure given current inputs; exported for ics/tests.
