@@ -3,6 +3,8 @@
 ## Unreleased
 - Re-checked every fact and source URL against the ISA pages (2026-11-22). The footer used to say "checked 2026-10-24" even after the fee update; it now reads the date from `data.js` (`PROCEDURES.checked`), and a test keeps data.js, README and the footer in sync
 - Accessibility: the date fields under each plan and the after-graduation select now have accessible names (screen readers announced them as unlabeled); language buttons expose `aria-pressed`
+- Fixed: the page stayed blank when the browser blocks site data (localStorage throws) or the saved state was broken JSON; it now works and simply doesn't remember entries in that case
+- `.ics` export: lines longer than 75 octets (official URLs, Japanese titles at 3 bytes a character) are now folded as RFC 5545 asks, without splitting a character; strict calendar importers rejected or cut them
 
 ## 0.2.2 — 2026-11-20
 - Fees: renewal and change-of-status items now show the fees in force since 2026-10-01 (counter and online), the old-fee rule for applications received by 30 Sep 2026, and the new online payment method; each links the ISA fee revision page
