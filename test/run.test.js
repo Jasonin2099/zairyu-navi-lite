@@ -23,6 +23,17 @@ test("every fee amount cites the 2026-10-01 fee revision page", () => {
     if (/円|日元|¥/.test(text)) assert.ok(p.src.some((u) => u.endsWith("/01_00644.html")), p.id + " mentions a fee without the fee source");
   });
 });
+test("every specified residence card note cites the ISA tokutei page", () => {
+  let n = 0;
+  P.forEach((p) => {
+    const text = JSON.stringify([p.summary, p.notes]);
+    if (/特定在留|specified residence card/.test(text)) {
+      n++;
+      assert.ok(p.src.some((u) => u.endsWith("/isa/tokutei.html")), p.id + " mentions the card without its source");
+    }
+  });
+  assert.ok(n >= 1);
+});
 const fs = require("node:fs"), path = require("node:path");
 const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 test("one 'last checked' date: data.js, README and the page footer agree", () => {

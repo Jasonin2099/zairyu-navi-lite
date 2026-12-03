@@ -4,6 +4,7 @@
 //   opensMonthsBefore (renewal window), dueDays + dueFrom (deadline N days after a user date), scenario.
 var ISA = "https://www.moj.go.jp/isa/";
 var FEE_SRC = ISA + "01_00644.html"; // fee revision of 2026-10-01
+var TOKUTEI_SRC = ISA + "tokutei.html"; // 特定在留カード (residence card + My Number card), since 2026-06-14
 var PROCEDURES = [
   {
     id: "renewal", scenario: "base",
@@ -15,16 +16,16 @@ var PROCEDURES = [
       en: "To stay past the expiry with the same status. Apply at the regional immigration office for your address, or online. Standard processing: 2 weeks to 1 month."
     },
     notes: {
-      ja: ["在留期間が6か月以上の方は、期限の3か月前から申請できます。", "期限までに申請すれば、結果が出るまで（最長で期限から2か月）は在留できます（特例期間）。", "手数料は許可される在留期間で異なります（例：1年なら窓口 33,000円、オンライン 27,000円＋決済手数料）。2026年9月30日までに受付された申請は旧額（窓口 6,000円）。", "オンライン申請の手数料はコンビニ決済・銀行決済で納付（収入印紙は不可）。窓口申請は収入印紙。"],
-      zh: ["在留期间6个月以上者，可在到期前3个月起申请。", "期限前提交申请的话，在出结果前（最长到期后2个月）可以合法居留（特例期间）。", "手续费按获批的在留期间而定（例：1年为窗口 33,000日元，在线 27,000日元＋支付手续费）。2026年9月30日前受理的申请按旧额（窗口 6,000日元）。", "在线申请的手续费通过便利店或银行支付（不能用收入印纸）；窗口申请用收入印纸。"],
-      en: ["If your period of stay is 6 months or more, you can apply from 3 months before expiry.", "If you apply before expiry, you may stay until the decision, up to 2 months after expiry (special period).", "The fee depends on the period granted (e.g. 1 year: ¥33,000 at a counter, ¥27,000 online plus a payment fee). Applications received by 30 Sep 2026 pay the old fee (¥6,000 at a counter).", "Online applications pay by convenience store or bank transfer (no revenue stamps); counter applications pay with revenue stamps."]
+      ja: ["在留期間が6か月以上の方は、期限の3か月前から申請できます。", "期限までに申請すれば、結果が出るまで（最長で期限から2か月）は在留できます（特例期間）。", "手数料は許可される在留期間で異なります（例：1年なら窓口 33,000円、オンライン 27,000円＋決済手数料）。2026年9月30日までに受付された申請は旧額（窓口 6,000円）。", "オンライン申請の手数料はコンビニ決済・銀行決済で納付（収入印紙は不可）。窓口申請は収入印紙。", "2026年6月14日から、窓口での申請と同時に、マイナンバーカードと一体の「特定在留カード」を申し込めます（任意）。オンライン申請では申し込めず、交付まで2週間前後かかります。今のマイナンバーカードの電子証明書は交付の1週間ほど前に失効します（マイナ保険証に注意）。", "特定在留カードのマイナンバーカード機能は本来の在留期限までです。審査が期限を越えそうなら、期限までに市区町村で有効期間の変更手続をしてください。"],
+      zh: ["在留期间6个月以上者，可在到期前3个月起申请。", "期限前提交申请的话，在出结果前（最长到期后2个月）可以合法居留（特例期间）。", "手续费按获批的在留期间而定（例：1年为窗口 33,000日元，在线 27,000日元＋支付手续费）。2026年9月30日前受理的申请按旧额（窗口 6,000日元）。", "在线申请的手续费通过便利店或银行支付（不能用收入印纸）；窗口申请用收入印纸。", "自2026年6月14日起，可在窗口申请时同时申请与个人编号卡（My Number卡）合一的“特定在留卡”（自愿）。在线申请时不能申请，发卡需2周左右。现有个人编号卡的电子证书会在领卡前约1周失效（注意医保卡功能）。", "特定在留卡的个人编号卡功能有效期只到原在留期限。如审查可能超过期限，请在期限前到市区町村办理有效期变更手续。"],
+      en: ["If your period of stay is 6 months or more, you can apply from 3 months before expiry.", "If you apply before expiry, you may stay until the decision, up to 2 months after expiry (special period).", "The fee depends on the period granted (e.g. 1 year: ¥33,000 at a counter, ¥27,000 online plus a payment fee). Applications received by 30 Sep 2026 pay the old fee (¥6,000 at a counter).", "Online applications pay by convenience store or bank transfer (no revenue stamps); counter applications pay with revenue stamps.", "Since 14 June 2026 you can ask, when applying at a counter, for a “specified residence card” that is also your My Number card (optional). Not possible with online applications; it takes about 2 weeks, and your current My Number card's e-certificate stops working about a week before you receive it (check your health-insurance use).", "The My Number function of a specified residence card ends on your original expiry date. If the decision may come later, change its validity at your city/ward office before that date."]
     },
     docs: {
       ja: ["在留期間更新許可申請書", "写真1葉", "パスポート・在留カード（提示）", "在留資格ごとの資料（公式ページで確認）"],
       zh: ["在留期间更新许可申请书", "照片1张", "护照、在留卡（出示）", "各资格对应的材料（以官方页面为准）"],
       en: ["Application form", "1 photo", "Passport and residence card (shown)", "Documents for your status (see official page)"]
     },
-    src: [ISA + "applications/procedures/16-3.html", FEE_SRC]
+    src: [ISA + "applications/procedures/16-3.html", FEE_SRC, TOKUTEI_SRC]
   },
   {
     id: "parttime", scenario: "base",
@@ -67,16 +68,16 @@ var PROCEDURES = [
       en: "Change to a work status matching the job (e.g. Engineer/Specialist in Humanities/International Services). Apply before your current expiry."
     },
     notes: {
-      ja: ["手数料は許可される在留期間で異なります（窓口 10,000円〜75,000円。例：1年なら窓口 33,000円、オンライン 27,000円）。"],
-      zh: ["手续费按获批的在留期间而定（窗口 10,000〜75,000日元。例：1年为窗口 33,000日元，在线 27,000日元）。"],
-      en: ["The fee depends on the period granted (¥10,000–¥75,000 at a counter; e.g. 1 year: ¥33,000 at a counter, ¥27,000 online)."]
+      ja: ["手数料は許可される在留期間で異なります（窓口 10,000円〜75,000円。例：1年なら窓口 33,000円、オンライン 27,000円）。", "2026年6月14日から、窓口での申請と同時に、マイナンバーカードと一体の「特定在留カード」を申し込めます（任意）。オンライン申請では申し込めず、交付まで2週間前後かかります。今のマイナンバーカードの電子証明書は交付の1週間ほど前に失効します（マイナ保険証に注意）。"],
+      zh: ["手续费按获批的在留期间而定（窗口 10,000〜75,000日元。例：1年为窗口 33,000日元，在线 27,000日元）。", "自2026年6月14日起，可在窗口申请时同时申请与个人编号卡（My Number卡）合一的“特定在留卡”（自愿）。在线申请时不能申请，发卡需2周左右。现有个人编号卡的电子证书会在领卡前约1周失效（注意医保卡功能）。"],
+      en: ["The fee depends on the period granted (¥10,000–¥75,000 at a counter; e.g. 1 year: ¥33,000 at a counter, ¥27,000 online).", "Since 14 June 2026 you can ask, when applying at a counter, for a “specified residence card” that is also your My Number card (optional). Not possible with online applications; it takes about 2 weeks, and your current My Number card's e-certificate stops working about a week before you receive it (check your health-insurance use)."]
     },
     docs: {
       ja: ["在留資格変更許可申請書", "写真1葉", "パスポート・在留カード（提示）", "就職先・学歴に関する資料（公式ページで確認）"],
       zh: ["在留资格变更许可申请书", "照片1张", "护照、在留卡（出示）", "就职单位及学历相关材料（以官方页面为准）"],
       en: ["Application form", "1 photo", "Passport and residence card (shown)", "Employer and education documents (see official page)"]
     },
-    src: [ISA + "applications/procedures/16-2.html", FEE_SRC]
+    src: [ISA + "applications/procedures/16-2.html", FEE_SRC, TOKUTEI_SRC]
   },
   {
     id: "jobhunt", scenario: "grad", plan: "hunt", dueFrom: "expiry",
@@ -133,9 +134,9 @@ var PROCEDURES = [
       zh: "搬家后14天内，到新住址的市区町村窗口申报，可与转入/转居申报一起办。",
       en: "Within 14 days of moving, at the new city/ward office. Can be done with the moving-in notification."
     },
-    notes: { ja: [], zh: [], en: [] },
+    notes: { ja: ["住居地の届出と同時に、市区町村の窓口でマイナンバーカードと一体の「特定在留カード」を申し込めます（任意。2026年6月14日から。住居地の届出と同時なら手数料は原則不要）。"], zh: ["办理住址申报时，可同时在市区町村窗口申请与个人编号卡合一的“特定在留卡”（自愿；2026年6月14日起；与住址申报同时办理原则上免手续费）。"], en: ["With the address notification you can also ask the city/ward office for a “specified residence card” that is also your My Number card (optional; since 14 June 2026; no fee in principle when done with the address notification)."] },
     docs: { ja: ["在留カード"], zh: ["在留卡"], en: ["Residence card"] },
-    src: [ISA + "publications/faq/newimmiact_4_port-city.html"]
+    src: [ISA + "publications/faq/newimmiact_4_port-city.html", TOKUTEI_SRC]
   },
   {
     id: "special-reentry", scenario: "trip", dueFrom: "out", dueMonths: 12,
