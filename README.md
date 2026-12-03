@@ -34,6 +34,7 @@ Open `index.html` in a browser, or serve the folder with any static host (e.g. G
 - 所属機関に関する届出: https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri10_00014.html / nyuukokukanri10_00015.html
 - 卒業後の就職活動: https://www.moj.go.jp/isa/applications/status/designatedactivities14.html
 - みなし再入国許可: https://www.moj.go.jp/isa/immigration/procedures/minashisainyukoku_00001.html
+- 特定在留カード（在留カードとマイナンバーカードの一体化）: https://www.moj.go.jp/isa/tokutei.html
 
 ## Disclaimer / 免責 / 免责声明
 This is **not legal advice**. Requirements depend on your situation and may change. Always check the official pages above, your regional immigration office, or the Immigration Information Center (0570-013904).

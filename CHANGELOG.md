@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Specified residence card (特定在留カード, residence card and My Number card in one, since 2026-06-14): renewal, change of status and address items now say it is optional, can be asked for with a counter application or the address notification (not online), takes about 2 weeks, ends the old My Number card's e-certificate about a week before, and that its My Number function ends on the original expiry during the special period; source: ISA tokutei page
 - Re-checked every fact and source URL against the ISA pages (2026-11-22). The footer used to say "checked 2026-10-24" even after the fee update; it now reads the date from `data.js` (`PROCEDURES.checked`), and a test keeps data.js, README and the footer in sync
 - Accessibility: the date fields under each plan and the after-graduation select now have accessible names (screen readers announced them as unlabeled); language buttons expose `aria-pressed`
 - Fixed: the page stayed blank when the browser blocks site data (localStorage throws) or the saved state was broken JSON; it now works and simply doesn't remember entries in that case
