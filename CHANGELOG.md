@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- Re-checked every fact and source URL against the ISA pages (2026-12-05). Changes from that check:
+  - Online fees now cite the page that actually lists them (ISA 11_00107: online fee amounts and convenience-store / bank payment) and all say "+ ¥330 payment fee"; a test keeps any quoted online fee tied to that page
+  - Specified residence card: renewal and change-of-status notes give the fee — free in principle when switching from a card issued by 13 June 2026, ¥1,900 (ISA) + ¥600 / ¥800 (J-LIS) from a regular card issued on or after 14 June 2026 (ISA tokutei page fee table)
+  - Job hunting after graduation: "up to 1 year" is now "normally 1 year", with a note on the second year that is possible only through a local government's job-hunting support program (ISA nyukan_nyukan84)
+  - Part-time work: no longer says the permission is on the back of the card; new-style cards from 14 June 2026 still show it, but the layout changed (ISA tokutei Q3-1 / Q4-2)
 - Specified residence card (特定在留カード, residence card and My Number card in one, since 2026-06-14): renewal, change of status and address items now say it is optional, can be asked for with a counter application or the address notification (not online), takes about 2 weeks, ends the old My Number card's e-certificate about a week before, and that its My Number function ends on the original expiry during the special period; source: ISA tokutei page
 - Re-checked every fact and source URL against the ISA pages (2026-11-22). The footer used to say "checked 2026-10-24" even after the fee update; it now reads the date from `data.js` (`PROCEDURES.checked`), and a test keeps data.js, README and the footer in sync
 - Accessibility: the date fields under each plan and the after-graduation select now have accessible names (screen readers announced them as unlabeled); language buttons expose `aria-pressed`

@@ -28,6 +28,7 @@ Open `index.html` in a browser, or serve the folder with any static host (e.g. G
 ## Official sources / 公式情報
 - 出入国在留管理庁: https://www.moj.go.jp/isa/
 - 在留期間更新許可申請: https://www.moj.go.jp/isa/applications/procedures/16-3.html
+- オンライン申請の手数料額・納付方法: https://www.moj.go.jp/isa/11_00107.html
 - 資格外活動許可について: https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00045.html
 - 「留学」の資格外活動許可: https://www.moj.go.jp/isa/applications/procedures/nyuukokukanri07_00003.html
 - 在留資格変更許可申請: https://www.moj.go.jp/isa/applications/procedures/16-2.html
@@ -41,4 +42,4 @@ This is **not legal advice**. Requirements depend on your situation and may chan
 本ツールは法的助言ではありません。必ず公式情報・地方出入国在留管理官署でご確認ください。
 本工具不构成法律建议，请务必以官方信息为准。
 
-Content last checked: 2026-11-22. License: MIT.
+Content last checked: 2026-12-05. License: MIT.

@@ -1,9 +1,10 @@
 // Procedure data. Every fact comes from the official 出入国在留管理庁 (ISA) pages in `src`.
-// Last checked: 2026-11-22 (PROCEDURES.checked below; shown in the page footer). Not legal advice.
+// Last checked: 2026-12-05 (PROCEDURES.checked below; shown in the page footer). Not legal advice.
 // Fields: id, name, summary, notes[], docs[] (ja/zh/en), src[], optional:
 //   opensMonthsBefore (renewal window), dueDays + dueFrom (deadline N days after a user date), scenario.
 var ISA = "https://www.moj.go.jp/isa/";
 var FEE_SRC = ISA + "01_00644.html"; // fee revision of 2026-10-01
+var ONLINE_FEE_SRC = ISA + "11_00107.html"; // online application fees and payment (from 2026-10-01)
 var TOKUTEI_SRC = ISA + "tokutei.html"; // 特定在留カード (residence card + My Number card), since 2026-06-14
 var PROCEDURES = [
   {
@@ -16,16 +17,16 @@ var PROCEDURES = [
       en: "To stay past the expiry with the same status. Apply at the regional immigration office for your address, or online. Standard processing: 2 weeks to 1 month."
     },
     notes: {
-      ja: ["在留期間が6か月以上の方は、期限の3か月前から申請できます。", "期限までに申請すれば、結果が出るまで（最長で期限から2か月）は在留できます（特例期間）。", "手数料は許可される在留期間で異なります（例：1年なら窓口 33,000円、オンライン 27,000円＋決済手数料）。2026年9月30日までに受付された申請は旧額（窓口 6,000円）。", "オンライン申請の手数料はコンビニ決済・銀行決済で納付（収入印紙は不可）。窓口申請は収入印紙。", "2026年6月14日から、窓口での申請と同時に、マイナンバーカードと一体の「特定在留カード」を申し込めます（任意）。オンライン申請では申し込めず、交付まで2週間前後かかります。今のマイナンバーカードの電子証明書は交付の1週間ほど前に失効します（マイナ保険証に注意）。", "特定在留カードのマイナンバーカード機能は本来の在留期限までです。審査が期限を越えそうなら、期限までに市区町村で有効期間の変更手続をしてください。"],
-      zh: ["在留期间6个月以上者，可在到期前3个月起申请。", "期限前提交申请的话，在出结果前（最长到期后2个月）可以合法居留（特例期间）。", "手续费按获批的在留期间而定（例：1年为窗口 33,000日元，在线 27,000日元＋支付手续费）。2026年9月30日前受理的申请按旧额（窗口 6,000日元）。", "在线申请的手续费通过便利店或银行支付（不能用收入印纸）；窗口申请用收入印纸。", "自2026年6月14日起，可在窗口申请时同时申请与个人编号卡（My Number卡）合一的“特定在留卡”（自愿）。在线申请时不能申请，发卡需2周左右。现有个人编号卡的电子证书会在领卡前约1周失效（注意医保卡功能）。", "特定在留卡的个人编号卡功能有效期只到原在留期限。如审查可能超过期限，请在期限前到市区町村办理有效期变更手续。"],
-      en: ["If your period of stay is 6 months or more, you can apply from 3 months before expiry.", "If you apply before expiry, you may stay until the decision, up to 2 months after expiry (special period).", "The fee depends on the period granted (e.g. 1 year: ¥33,000 at a counter, ¥27,000 online plus a payment fee). Applications received by 30 Sep 2026 pay the old fee (¥6,000 at a counter).", "Online applications pay by convenience store or bank transfer (no revenue stamps); counter applications pay with revenue stamps.", "Since 14 June 2026 you can ask, when applying at a counter, for a “specified residence card” that is also your My Number card (optional). Not possible with online applications; it takes about 2 weeks, and your current My Number card's e-certificate stops working about a week before you receive it (check your health-insurance use).", "The My Number function of a specified residence card ends on your original expiry date. If the decision may come later, change its validity at your city/ward office before that date."]
+      ja: ["在留期間が6か月以上の方は、期限の3か月前から申請できます。", "期限までに申請すれば、結果が出るまで（最長で期限から2か月）は在留できます（特例期間）。", "手数料は許可される在留期間で異なります（例：1年なら窓口 33,000円、オンライン 27,000円＋決済手数料330円）。2026年9月30日までに受付された申請は旧額（窓口 6,000円）。", "オンライン申請の手数料はコンビニ決済・銀行決済で納付（収入印紙は不可）。窓口申請は収入印紙。", "2026年6月14日から、窓口での申請と同時に、マイナンバーカードと一体の「特定在留カード」を申し込めます（任意）。オンライン申請では申し込めず、交付まで2週間前後かかります。今のマイナンバーカードの電子証明書は交付の1週間ほど前に失効します（マイナ保険証に注意）。2026年6月13日までに交付された在留カードからの切替えは原則無料、6月14日以降に交付された通常の在留カードからは入管 1,900円＋J-LIS 600円（電子証明書付きは800円）。", "特定在留カードのマイナンバーカード機能は本来の在留期限までです。審査が期限を越えそうなら、期限までに市区町村で有効期間の変更手続をしてください。"],
+      zh: ["在留期间6个月以上者，可在到期前3个月起申请。", "期限前提交申请的话，在出结果前（最长到期后2个月）可以合法居留（特例期间）。", "手续费按获批的在留期间而定（例：1年为窗口 33,000日元，在线 27,000日元＋支付手续费330日元）。2026年9月30日前受理的申请按旧额（窗口 6,000日元）。", "在线申请的手续费通过便利店或银行支付（不能用收入印纸）；窗口申请用收入印纸。", "自2026年6月14日起，可在窗口申请时同时申请与个人编号卡（My Number卡）合一的“特定在留卡”（自愿）。在线申请时不能申请，发卡需2周左右。现有个人编号卡的电子证书会在领卡前约1周失效（注意医保卡功能）。持2026年6月13日前发放的在留卡换领原则上免费；持6月14日以后发放的普通在留卡换领需付入管 1,900日元＋J-LIS 600日元（含电子证书800日元）。", "特定在留卡的个人编号卡功能有效期只到原在留期限。如审查可能超过期限，请在期限前到市区町村办理有效期变更手续。"],
+      en: ["If your period of stay is 6 months or more, you can apply from 3 months before expiry.", "If you apply before expiry, you may stay until the decision, up to 2 months after expiry (special period).", "The fee depends on the period granted (e.g. 1 year: ¥33,000 at a counter, ¥27,000 online plus a ¥330 payment fee). Applications received by 30 Sep 2026 pay the old fee (¥6,000 at a counter).", "Online applications pay by convenience store or bank transfer (no revenue stamps); counter applications pay with revenue stamps.", "Since 14 June 2026 you can ask, when applying at a counter, for a “specified residence card” that is also your My Number card (optional). Not possible with online applications; it takes about 2 weeks, and your current My Number card's e-certificate stops working about a week before you receive it (check your health-insurance use). Free in principle if your current card was issued by 13 June 2026; from a regular card issued on or after 14 June 2026 it costs ¥1,900 (ISA) + ¥600 to J-LIS (¥800 with e-certificates).", "The My Number function of a specified residence card ends on your original expiry date. If the decision may come later, change its validity at your city/ward office before that date."]
     },
     docs: {
       ja: ["在留期間更新許可申請書", "写真1葉", "パスポート・在留カード（提示）", "在留資格ごとの資料（公式ページで確認）"],
       zh: ["在留期间更新许可申请书", "照片1张", "护照、在留卡（出示）", "各资格对应的材料（以官方页面为准）"],
       en: ["Application form", "1 photo", "Passport and residence card (shown)", "Documents for your status (see official page)"]
     },
-    src: [ISA + "applications/procedures/16-3.html", FEE_SRC, TOKUTEI_SRC]
+    src: [ISA + "applications/procedures/16-3.html", FEE_SRC, ONLINE_FEE_SRC, TOKUTEI_SRC]
   },
   {
     id: "parttime", scenario: "base",
@@ -36,16 +37,16 @@ var PROCEDURES = [
       en: "You need permission before starting part-time work. Blanket permission: up to 28 hours a week."
     },
     notes: {
-      ja: ["留学は学則の長期休業中に限り1日8時間以内。", "許可の有無は在留カード裏面の許可欄で確認できます。"],
-      zh: ["留学生仅在学校规定的长假期间每天8小时以内。", "可在在留卡背面的许可栏确认是否已获许可。"],
-      en: ["Students: up to 8 hours a day during the school's long vacations.", "Shown on the back of the residence card."]
+      ja: ["留学は学則の長期休業中に限り1日8時間以内。", "許可を受けるとその旨が在留カードに記載されます（2026年6月14日以降の新様式・特定在留カードも同じ）。"],
+      zh: ["留学生仅在学校规定的长假期间每天8小时以内。", "获得许可后，在留卡上会注明（2026年6月14日以后的新式在留卡、特定在留卡也一样）。"],
+      en: ["Students: up to 8 hours a day during the school's long vacations.", "Once granted, it is shown on your residence card (also on the new-style and specified cards issued since 14 June 2026)."]
     },
     docs: {
       ja: ["資格外活動許可申請書", "パスポート・在留カード（提示）"],
       zh: ["资格外活动许可申请书", "护照、在留卡（出示）"],
       en: ["Application form", "Passport and residence card (shown)"]
     },
-    src: [ISA + "applications/procedures/nyuukokukanri07_00045.html", ISA + "applications/procedures/nyuukokukanri07_00003.html"]
+    src: [ISA + "applications/procedures/nyuukokukanri07_00045.html", ISA + "applications/procedures/nyuukokukanri07_00003.html", TOKUTEI_SRC]
   },
   {
     id: "school-notice", scenario: "grad", dueFrom: "grad", dueDays: 14,
@@ -68,36 +69,36 @@ var PROCEDURES = [
       en: "Change to a work status matching the job (e.g. Engineer/Specialist in Humanities/International Services). Apply before your current expiry."
     },
     notes: {
-      ja: ["手数料は許可される在留期間で異なります（窓口 10,000円〜75,000円。例：1年なら窓口 33,000円、オンライン 27,000円）。", "2026年6月14日から、窓口での申請と同時に、マイナンバーカードと一体の「特定在留カード」を申し込めます（任意）。オンライン申請では申し込めず、交付まで2週間前後かかります。今のマイナンバーカードの電子証明書は交付の1週間ほど前に失効します（マイナ保険証に注意）。"],
-      zh: ["手续费按获批的在留期间而定（窗口 10,000〜75,000日元。例：1年为窗口 33,000日元，在线 27,000日元）。", "自2026年6月14日起，可在窗口申请时同时申请与个人编号卡（My Number卡）合一的“特定在留卡”（自愿）。在线申请时不能申请，发卡需2周左右。现有个人编号卡的电子证书会在领卡前约1周失效（注意医保卡功能）。"],
-      en: ["The fee depends on the period granted (¥10,000–¥75,000 at a counter; e.g. 1 year: ¥33,000 at a counter, ¥27,000 online).", "Since 14 June 2026 you can ask, when applying at a counter, for a “specified residence card” that is also your My Number card (optional). Not possible with online applications; it takes about 2 weeks, and your current My Number card's e-certificate stops working about a week before you receive it (check your health-insurance use)."]
+      ja: ["手数料は許可される在留期間で異なります（窓口 10,000円〜75,000円。例：1年なら窓口 33,000円、オンライン 27,000円＋決済手数料330円）。", "2026年6月14日から、窓口での申請と同時に、マイナンバーカードと一体の「特定在留カード」を申し込めます（任意）。オンライン申請では申し込めず、交付まで2週間前後かかります。今のマイナンバーカードの電子証明書は交付の1週間ほど前に失効します（マイナ保険証に注意）。2026年6月13日までに交付された在留カードからの切替えは原則無料、6月14日以降に交付された通常の在留カードからは入管 1,900円＋J-LIS 600円（電子証明書付きは800円）。"],
+      zh: ["手续费按获批的在留期间而定（窗口 10,000〜75,000日元。例：1年为窗口 33,000日元，在线 27,000日元＋支付手续费330日元）。", "自2026年6月14日起，可在窗口申请时同时申请与个人编号卡（My Number卡）合一的“特定在留卡”（自愿）。在线申请时不能申请，发卡需2周左右。现有个人编号卡的电子证书会在领卡前约1周失效（注意医保卡功能）。持2026年6月13日前发放的在留卡换领原则上免费；持6月14日以后发放的普通在留卡换领需付入管 1,900日元＋J-LIS 600日元（含电子证书800日元）。"],
+      en: ["The fee depends on the period granted (¥10,000–¥75,000 at a counter; e.g. 1 year: ¥33,000 at a counter, ¥27,000 online plus a ¥330 payment fee).", "Since 14 June 2026 you can ask, when applying at a counter, for a “specified residence card” that is also your My Number card (optional). Not possible with online applications; it takes about 2 weeks, and your current My Number card's e-certificate stops working about a week before you receive it (check your health-insurance use). Free in principle if your current card was issued by 13 June 2026; from a regular card issued on or after 14 June 2026 it costs ¥1,900 (ISA) + ¥600 to J-LIS (¥800 with e-certificates)."]
     },
     docs: {
       ja: ["在留資格変更許可申請書", "写真1葉", "パスポート・在留カード（提示）", "就職先・学歴に関する資料（公式ページで確認）"],
       zh: ["在留资格变更许可申请书", "照片1张", "护照、在留卡（出示）", "就职单位及学历相关材料（以官方页面为准）"],
       en: ["Application form", "1 photo", "Passport and residence card (shown)", "Employer and education documents (see official page)"]
     },
-    src: [ISA + "applications/procedures/16-2.html", FEE_SRC, TOKUTEI_SRC]
+    src: [ISA + "applications/procedures/16-2.html", FEE_SRC, ONLINE_FEE_SRC, TOKUTEI_SRC]
   },
   {
     id: "jobhunt", scenario: "grad", plan: "hunt", dueFrom: "expiry",
     name: { ja: "特定活動（継続就職活動）への変更", zh: "变更为特定活动（继续求职）", en: "Change to Designated Activities (job hunting)" },
     summary: {
-      ja: "卒業後も就活を続ける場合。在留期間6か月、さらに1回更新で卒業後最長1年。卒業前から就活していることなどが条件。卒業前でも推薦状・卒業見込み証明書があれば申請可。",
-      zh: "毕业后继续求职时办理。在留期间6个月，可再更新1次，毕业后最长1年。条件包括毕业前已开始求职等。毕业前凭推荐信和预计毕业证明也可申请。",
-      en: "To keep job hunting after graduation: 6 months, renewable once, up to 1 year after graduation. You must have been job hunting before graduating, among other conditions. Can apply before graduation with a recommendation and expected-graduation certificate."
+      ja: "卒業後も就活を続ける場合。在留期間6か月、さらに1回更新で卒業後原則1年。卒業前から就活していることなどが条件。卒業前でも推薦状・卒業見込み証明書があれば申請可。",
+      zh: "毕业后继续求职时办理。在留期间6个月，可再更新1次，毕业后原则上1年。条件包括毕业前已开始求职等。毕业前凭推荐信和预计毕业证明也可申请。",
+      en: "To keep job hunting after graduation: 6 months, renewable once, normally up to 1 year after graduation. You must have been job hunting before graduating, among other conditions. Can apply before graduation with a recommendation and expected-graduation certificate."
     },
     notes: {
-      ja: ["手数料は許可される在留期間で異なります（例：6か月なら窓口 18,000円、オンライン 15,000円）。"],
-      zh: ["手续费按获批的在留期间而定（例：6个月为窗口 18,000日元，在线 15,000日元）。"],
-      en: ["The fee depends on the period granted (e.g. 6 months: ¥18,000 at a counter, ¥15,000 online)."]
+      ja: ["手数料は許可される在留期間で異なります（例：6か月なら窓口 18,000円、オンライン 15,000円＋決済手数料330円）。", "卒業後2年目も、地方公共団体の就職支援事業の対象として証明書を受け、その事業に参加して就活する場合に限り、さらに1年（6か月＋更新1回）滞在できることがあります。"],
+      zh: ["手续费按获批的在留期间而定（例：6个月为窗口 18,000日元，在线 15,000日元＋支付手续费330日元）。", "毕业后第2年：仅限成为地方公共团体就业支援项目的对象、取得证明并参加该项目求职的人，可能再居留1年（6个月＋更新1次）。"],
+      en: ["The fee depends on the period granted (e.g. 6 months: ¥18,000 at a counter, ¥15,000 online plus a ¥330 payment fee).", "A second year (6 months, renewable once) is possible only if you join a local government's job-hunting support program for graduates and get its certificate."]
     },
     docs: {
       ja: ["在留資格変更許可申請書", "写真1葉", "大学の推薦状", "卒業証書（写し）又は卒業証明書", "経費支弁能力を証する文書", "就職活動を続けていることの資料"],
       zh: ["在留资格变更许可申请书", "照片1张", "大学推荐信", "毕业证书（复印件）或毕业证明", "经费支付能力证明", "正在求职的证明材料"],
       en: ["Application form", "1 photo", "Recommendation from your school", "Diploma (copy) or graduation certificate", "Proof of ability to pay expenses", "Proof of ongoing job hunting"]
     },
-    src: [ISA + "applications/status/designatedactivities14.html", ISA + "applications/resources/nyukan_nyukan84.html", FEE_SRC]
+    src: [ISA + "applications/status/designatedactivities14.html", ISA + "applications/resources/nyukan_nyukan84.html", FEE_SRC, ONLINE_FEE_SRC]
   },
   {
     id: "go-home", scenario: "grad", plan: "home", dueFrom: "expiry",
@@ -155,6 +156,6 @@ var PROCEDURES = [
     src: [ISA + "immigration/procedures/minashisainyukoku_00001.html", ISA + "immigration/faq/kanri_qa.html"]
   }
 ];
-PROCEDURES.checked = "2026-11-22"; // date every fact and source URL was last re-checked
+PROCEDURES.checked = "2026-12-05"; // date every fact and source URL was last re-checked
 if (typeof window !== "undefined") window.PROCEDURES = PROCEDURES;
 if (typeof module !== "undefined") module.exports = PROCEDURES;
