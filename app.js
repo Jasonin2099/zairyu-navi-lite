@@ -28,13 +28,15 @@
     return !p.plan||p.plan===(S.plan||"job")})}
   window.ZL={timing:timing,active:active,state:S,T:T,lang:function(){return L},fmt:fmt,D:D};
   function render(){
-    var t=T[L];document.documentElement.lang=L==="zh"?"zh-CN":L;
+    var t=T[L];document.documentElement.lang=L==="zh"?"zh-CN":L;document.title=t.title;
     $$("[data-i]").forEach(function(e){e.textContent=t[e.dataset.i].replace("{d}",PROCEDURES.checked)});
     $$("[data-a]").forEach(function(e){e.setAttribute("aria-label",t[e.dataset.a])});
     $$("#lang button").forEach(function(b){var on=b.dataset.l===L;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
     $$("[data-sc]").forEach(function(c){c.checked=!!S.sc[c.dataset.sc];$('[data-for="'+c.dataset.sc+'"]').classList.toggle("on",c.checked)});
     $$("[data-d]").forEach(function(i){i.value=S.d[i.dataset.d]||""});$("#plan").value=S.plan||"job";$("#exp").value=S.exp||"";
     var exp=D(S.exp),today=Z.today(),h=exp?"":'<div class="card"><span class="bad">'+t.need+'</span></div>';
+    // the date field is hidden when printing; print the date itself (or drop the empty card)
+    $("#expv").textContent=exp?fmt(exp):"";$("#expcard").classList.toggle("empty",!exp);
     active().map(function(p){return{p:p,r:timing(p,exp,S.d)}}).sort(function(a,b){return(a.r.due||8e15)-(b.r.due||8e15)}).forEach(function(o){
       var p=o.p,r=o.r;h+='<div class="card"><h2>'+esc(p.name[L])+'</h2>';
       if(r.due){var n=Z.daysBetween(today,r.due);

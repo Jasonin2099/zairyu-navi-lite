@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- The browser tab / bookmark / print header title stayed Japanese after switching to 中文 or English; it now follows the chosen language
+- Printing: the expiry-date field was hidden in print, leaving an empty "Period of stay ends on" card; the printout now shows the date itself (and drops the card when no date is entered)
 - Re-checked every fact and source URL against the ISA pages (2026-12-05). Changes from that check:
   - Online fees now cite the page that actually lists them (ISA 11_00107: online fee amounts and convenience-store / bank payment) and all say "+ ¥330 payment fee"; a test keeps any quoted online fee tied to that page
   - Specified residence card: renewal and change-of-status notes give the fee — free in principle when switching from a card issued by 13 June 2026, ¥1,900 (ISA) + ¥600 / ¥800 (J-LIS) from a regular card issued on or after 14 June 2026 (ISA tokutei page fee table)

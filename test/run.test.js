@@ -91,3 +91,18 @@ test("app.js only touches localStorage inside try (blocked storage must not stop
   assert.ok(hits.length >= 2);
   hits.forEach((m) => { const line = app.slice(app.lastIndexOf("\n", m.index) + 1, m.index); assert.match(line, /try\{[^}]*$/, "unguarded localStorage at " + m.index); });
 });
+test("the page title follows the chosen language", () => {
+  // the <title> is Japanese in the HTML; render() must replace it (tab, bookmarks, print header)
+  assert.match(read("app.js"), /document\.title=t\.title/);
+  ["ja", "zh", "en"].forEach((l) => assert.ok(/title:"[^"]+"/.test(read("app.js").split(l + ":{")[1]), l));
+});
+test("printing shows the expiry date instead of an empty field", () => {
+  const html = read("index.html"), css = read("style.css"), app = read("app.js");
+  const print = css.slice(css.indexOf("@media print"));
+  assert.match(print, /input\[type=date\][^{]*\{display:none/); // date fields are hidden in print…
+  assert.match(html, /id="expcard"[^]*?id="exp"[^]*?id="expv"/); // …so the card carries a print-only copy
+  assert.match(css, /^\.pv\{display:none\}/m);
+  assert.match(print, /\.pv\{display:block/);
+  assert.match(print, /#expcard\.empty\{display:none\}/);
+  assert.match(app, /\$\("#expv"\)\.textContent=exp\?fmt\(exp\):""/);
+});
