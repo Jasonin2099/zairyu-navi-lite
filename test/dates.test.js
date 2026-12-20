@@ -4,7 +4,13 @@ const f = (x) => d.fmt(x);
 
 test("parse / fmt round-trip, bad input is null", () => {
   assert.strictEqual(f(d.parse("2027-05-31")), "2027-05-31");
+  assert.strictEqual(f(d.parse("2028-02-29")), "2028-02-29"); // leap day
   ["", null, "2027-5-31", "2027-02-30x", "nope"].forEach((s) => assert.strictEqual(d.parse(s), null, s));
+});
+test("impossible calendar dates are null, not rolled over", () => {
+  // Date would turn these into 2027-03-02, 2027-05-01, 2027-03-01, …
+  ["2027-02-30", "2027-04-31", "2027-02-29", "2027-13-01", "2027-00-10", "2027-01-00", "2027-01-32"].forEach((s) =>
+    assert.strictEqual(d.parse(s), null, s));
 });
 test("months: month-end clamps instead of spilling into the next month", () => {
   assert.strictEqual(f(d.addMonths(d.parse("2027-05-31"), -3)), "2027-02-28");

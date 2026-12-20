@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Fixed: `parse()` accepted impossible calendar dates such as `2027-02-30` and rolled them over to a real date; it now returns `null` unless the UTC year/month/day round-trip to the same string. Added unit tests for `timing()` and `active()`.
 - The browser tab / bookmark / print header title stayed Japanese after switching to 中文 or English; it now follows the chosen language
 - Printing: the expiry-date field was hidden in print, leaving an empty "Period of stay ends on" card; the printout now shows the date itself (and drops the card when no date is entered)
 - Re-checked every fact and source URL against the ISA pages (2026-12-05). Changes from that check:
