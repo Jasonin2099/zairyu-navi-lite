@@ -1,7 +1,7 @@
 // Calendar-date helpers. A date is a Date at UTC midnight ("2027-05-31" → 2027-05-31T00:00Z),
 // so adding days or months never depends on the browser's time zone or DST.
 (function(root){
-  function parse(s){if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;var d=new Date(s+"T00:00:00Z");return isNaN(d)?null:d}
+  function parse(s){if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;var d=new Date(s+"T00:00:00Z");return isNaN(d)||fmt(d)!==s?null:d}
   function fmt(d){return d.toISOString().slice(0,10)}
   function addDays(d,n){var x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x}
   // Same day n months later (or earlier). When that month is shorter, the last day of the
