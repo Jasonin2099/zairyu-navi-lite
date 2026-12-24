@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Hardened `.ics` export: `escTxt` treats `null` / `undefined` as empty and turns CR / CRLF into escaped newlines; invalid dates are skipped instead of throwing; event UIDs drop control characters. Restored localStorage `sc` / `d` / `ck` arrays are reset to objects. `.ics` downloads use `text/calendar;charset=utf-8`; source links escape `href`. Added unit tests.
 - Fixed: `parse()` accepted impossible calendar dates such as `2027-02-30` and rolled them over to a real date; it now returns `null` unless the UTC year/month/day round-trip to the same string. Added unit tests for `timing()` and `active()`.
 - The browser tab / bookmark / print header title stayed Japanese after switching to 中文 or English; it now follows the chosen language
 - Printing: the expiry-date field was hidden in print, leaving an empty "Period of stay ends on" card; the printout now shows the date itself (and drops the card when no date is entered)

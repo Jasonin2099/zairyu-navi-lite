@@ -9,7 +9,7 @@
   var K="zl-state",S={};
   try{S=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){S={}}
   if(typeof S!=="object"||Array.isArray(S))S={};
-  ["sc","d","ck"].forEach(function(k){if(!S[k]||typeof S[k]!=="object")S[k]={}});
+  ["sc","d","ck"].forEach(function(k){if(!S[k]||typeof S[k]!=="object"||Array.isArray(S[k]))S[k]={}});
   var L=S.lang||(navigator.language||"ja").slice(0,2);if(!T[L])L="ja";
   var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
   function save(){S.lang=L;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
@@ -45,7 +45,7 @@
       h+='<p>'+esc(p.summary[L])+'</p>';
       if(p.notes[L].length)h+='<ul>'+p.notes[L].map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul>';
       if(p.docs[L].length)h+='<div class="sec">'+t.docs+'</div><ul class="docs">'+p.docs[L].map(function(x,i){var k=p.id+":"+i,c=S.ck[k];return'<li class="'+(c?"done":"")+'"><label><input type="checkbox" data-ck="'+k+'"'+(c?" checked":"")+'>'+esc(x)+'</label></li>'}).join("")+'</ul>';
-      h+=p.src.map(function(u,i){return'<a href="'+u+'" target="_blank" rel="noopener">'+t.src+(p.src.length>1?" "+(i+1):"")+' ↗</a>'}).join(" · ")+'</div>';
+      h+=p.src.map(function(u,i){return'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t.src+(p.src.length>1?" "+(i+1):"")+' ↗</a>'}).join(" · ")+'</div>';
     });
     $("#out").innerHTML=h;
   }
@@ -55,7 +55,7 @@
   $("#lang").addEventListener("click",function(e){var l=e.target.dataset.l;if(l){L=l;save();render()}});
   $("#ics").addEventListener("click",function(){var exp=D(S.exp);if(!exp){alert(T[L].need);return}
     var items=[];active().forEach(function(p){var r=timing(p,exp,S.d);if(r.from)items.push({id:p.id+"-from",date:r.from,title:T[L].from+": "+p.name[L],url:p.src[0]});if(r.due)items.push({id:p.id,date:r.due,title:T[L].until+": "+p.name[L],url:p.src[0]})});
-    var st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",b=new Blob([ZLics.build(items,st)],{type:"text/calendar"}),a=document.createElement("a");
+    var st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",b=new Blob([ZLics.build(items,st)],{type:"text/calendar;charset=utf-8"}),a=document.createElement("a");
     a.href=URL.createObjectURL(b);a.download="zairyu-deadlines.ics";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1e3)});
   $("#print").addEventListener("click",function(){window.print()});
   window.ZL.render=render;render();
