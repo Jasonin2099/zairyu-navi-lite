@@ -77,3 +77,28 @@ test("invalid persisted plan or impossible dates do not throw", () => {
   const badGrad = load({ exp: "2027-05-31", sc: { grad: true }, d: { grad: "2027-02-30" }, plan: "job" });
   assert.strictEqual(badGrad.timing(by("school-notice"), badGrad.D(badGrad.state.exp), badGrad.state.d).due, undefined);
 });
+test("array values in localStorage sc / d / ck recover as objects without throwing", () => {
+  const cases = [
+    { sc: [], d: {}, ck: {} },
+    { sc: {}, d: [], ck: {} },
+    { sc: {}, d: {}, ck: [] },
+    { sc: ["grad"], d: ["2027-03-20"], ck: ["renewal:0"] },
+    { exp: "2027-05-31", sc: [], d: [], ck: [] },
+  ];
+  cases.forEach((state) => {
+    let Z;
+    assert.doesNotThrow(() => { Z = load(state); }, JSON.stringify(state));
+    ["sc", "d", "ck"].forEach((k) => {
+      assert.strictEqual(Array.isArray(Z.state[k]), false, k + " still an array for " + JSON.stringify(state));
+      assert.strictEqual(typeof Z.state[k], "object");
+      assert.ok(Z.state[k] && !Array.isArray(Z.state[k]));
+    });
+    assert.deepStrictEqual(Z.active().map((p) => p.id), ["renewal", "parttime"]);
+  });
+});
+test("ics download uses text/calendar;charset=utf-8 and source hrefs are escaped", () => {
+  const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
+  assert.match(app, /text\/calendar;charset=utf-8/);
+  assert.match(app, /href="'\+esc\(u\)\+'/);
+  assert.match(app, /Array\.isArray\(S\[k\]\)/);
+});
