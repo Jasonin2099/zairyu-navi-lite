@@ -10,8 +10,9 @@ input[type=date]{font:inherit;padding:8px;border-radius:10px;border:1px solid #8
 .card ul{padding-left:18px;margin:6px 0;color:var(--sub);font-size:14px}.card a{font-size:12px;color:var(--sub)}.note{font-size:12px;color:var(--sub)}
 .sec{font-size:13px;color:var(--sub);font-weight:600;margin-bottom:6px}.opt{display:block;padding:6px 0;cursor:pointer}
 .sub{display:none;padding:0 0 8px 24px;font-size:13px;color:var(--sub)}.sub.on{display:block}select{font:inherit;padding:6px;border-radius:10px;background:none;color:inherit}
-.docs li{list-style:none;margin-left:-18px}.docs input{margin-right:6px}.done{text-decoration:line-through;opacity:.6}
+.docs li{list-style:none;margin-left:-18px}.docs input{margin-right:6px}.done{text-decoration:line-through}
 .btn{border:0;border-radius:12px;background:var(--ac);color:#fff;font:inherit;font-weight:700;padding:12px 16px;margin:8px 0;cursor:pointer}.btn.ghost{background:var(--card);color:var(--ink)}
+@media(prefers-color-scheme:dark){.btn:not(.ghost){color:#1c1c1e}}
 .pv{display:none}
 @media print{
   .pv{display:block;font-size:13pt}#expcard.empty{display:none}

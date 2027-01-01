@@ -1,7 +1,7 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>在留手続きナビ Lite</title><link rel="stylesheet" href="style.css"></head><body>
-<header><b data-i="title"></b><nav id="lang" aria-label="Language"><button data-l="ja">日本語</button><button data-l="zh">中文</button><button data-l="en">EN</button></nav></header>
+<header><b data-i="title"></b><nav id="lang" aria-label="Language"><button data-l="ja" lang="ja">日本語</button><button data-l="zh" lang="zh-Hans">中文</button><button data-l="en" lang="en">EN</button></nav></header>
 <main>
 <h1 data-i="h1"></h1><p class="lead" data-i="lead"></p>
 <div class="card" id="expcard"><label for="exp" data-i="exp"></label><input type="date" id="exp"><b class="pv" id="expv"></b></div>
@@ -17,7 +17,7 @@
  <label class="opt"><input type="checkbox" data-sc="trip"> <span data-i="trip"></span></label>
  <div class="sub" data-for="trip"><span id="l-out" data-i="out"></span> <input type="date" data-d="out" aria-labelledby="l-out"> <span id="l-back" data-i="back"></span> <input type="date" data-d="back" aria-labelledby="l-back"></div>
 </div>
-<div id="out"></div>
+<div id="out" aria-live="polite"></div>
 <button class="btn" id="ics" data-i="ics"></button> <button class="btn ghost" id="print" data-i="print"></button>
 <p class="note"><span data-i="disc"></span><br><span data-i="priv"></span></p>
 </main>
